@@ -4,27 +4,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>TODO APP</h1>
-    <form id="form">
-      <input type="text" placeholder="Yapilacak is" id="input" />
-      <button type="submit">Ekle</button>
-    </form>
-    <ul id="list">
-      <li class="item">
-        <span>Markete git</span>
-        <button class="delete">sil</button>
-      </li>
-      <li class="item">
-        <span>Elma al</span>
-        <button class="delete">sil</button>
-      </li>
-      <li class="item">
-        <span>css ogren</span>
-        <button class="delete">sil</button>
-      </li>
-    </ul>
-    <script src="script.js"></script>
+    <input type="checkbox" id="theme-switch" />
+
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Error velit hic
+      voluptatibus maiores sed at nihil ducimus repellendus incidunt amet quis,
+      labore voluptatem totam minima esse sapiente. Doloribus optio omnis nihil
+      praesentium, voluptates similique voluptate consequatur, iure blanditiis
+      ab, fugit beatae provident iusto. Facilis iusto obcaecati suscipit
+      molestias officiis minima omnis. Perspiciatis quo corrupti amet dicta,
+      sequi laudantium distinctio cum vel reiciendis molestiae tempore rem
+      voluptatibus vitae, quis iste voluptatem pariatur maxime id ad! Molestias
+      vel ipsa, labore sequi assumenda natus optio voluptas quis autem quos,
+      dolorem et fuga. Laborum quaerat, dicta porro ut sit mollitia voluptate
+      deleniti maiores? Cupiditate!
+    </p>
+
+    <button>merhaba</button>
+
+    <script>
+      const toggleSwitch = document.getElementById("theme-switch");
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const theme = localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", theme);
+
+        toggleSwitch.checked = theme === "dark";
+      });
+
+      function switchTheme(e) {
+        if (e.target.checked) {
+          document.documentElement.setAttribute("data-theme", "dark");
+          localStorage.setItem("theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+          localStorage.setItem("theme", "light");
+        }
+      }
+
+      toggleSwitch.addEventListener("change", switchTheme, false);
+    </script>
   </body>
 </html>

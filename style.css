@@ -1,0 +1,33 @@
+:root {
+  --primary-color: seagreen;
+  --backgroud-color: darkseagreen;
+  --radius: 20px;
+  --html-bg: aliceblue;
+}
+
+[data-theme="dark"] {
+  --primary-color: darkseagreen;
+  --backgroud-color: seagreen;
+  --html-bg: #454343;
+}
+
+body {
+  background-color: var(--html-bg);
+  transition: all 0.3s ease;
+}
+
+p {
+  color: var(--primary-color);
+  background-color: var(--backgroud-color);
+  padding: 10px;
+  border-radius: var(--radius);
+}
+
+button {
+  background-color: var(--backgroud-color);
+  border: none;
+  padding: 5px 10px;
+  color: var(--primary-color);
+  border-radius: var(--radius);
+  font-size: 3rem;
+}
